@@ -1,0 +1,157 @@
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --orange: hsl(31, 100%, 50%);
+  --teal: hsl(185, 96%, 11%);
+  --dark-teal: hsl(178, 100%, 5%);
+  --light-gray: hsl(0, 0%, 95%);
+  --white: hsl(0, 0%, 100%);
+
+  --font-heading: "Big Shoulders Display", sans-serif;
+  --font-body: "Lexend Deca", sans-serif;
+}
+
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  background-color: var(--light-gray);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/*Контейнер карток: 3 колонки*/
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  max-width: 920px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/*Картка: сітка з рядками, кнопка притиснута донизу*/
+.card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: start;
+  padding: 48px;
+  color: var(--white);
+}
+
+.card--sedans { background-color: var(--orange);    --icon: hsl(41, 100%, 70%); --btn: var(--orange); }
+.card--suvs   { background-color: var(--teal);      --icon: hsl(178, 60%, 50%); --btn: var(--teal); }
+.card--luxury { background-color: var(--dark-teal); --icon: hsl(160, 75%, 45%); --btn: var(--dark-teal); }
+
+
+.card__icon {
+  display: grid;
+  width: 76px;
+  height: 40px;
+  margin-bottom: 36px;
+}
+
+.card__icon::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+
+.card__icon-img {
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: center;
+  width: 52px;
+  height: 32px;
+  background-color: var(--icon);
+  -webkit-mask: var(--icon-img) center / contain no-repeat;
+  mask: var(--icon-img) center / contain no-repeat;
+}
+
+.card--sedans .card__icon-img { --icon-img: url("images/icon-sedans.png"); }
+.card--suvs   .card__icon-img { --icon-img: url("images/icon-suvs.png"); }
+.card--luxury .card__icon-img { --icon-img: url("images/icon-luxury.png"); }
+
+/*Заголовок*/
+.card__title {
+  margin-bottom: 24px;
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/*Текст*/
+.card__text {
+  margin-bottom: 48px;
+  max-width: 220px;
+  line-height: 1.65;
+  opacity: 0.75;
+}
+
+
+.card__btn {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  padding: 0 32px;
+  border-radius: 24px;
+  background-color: var(--light-gray);
+  color: var(--btn);
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.card__btn:hover,
+.card__btn:focus-visible {
+  background-color: transparent;
+  color: var(--white);
+  outline: 2px solid var(--white);
+}
+
+/*Мобільна версія*/
+@media (max-width: 768px) {
+  body {
+    align-items: start;
+    padding: 24px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .card {
+    padding: 40px 48px;
+  }
+
+  .card__icon {
+    margin-bottom: 28px;
+  }
+
+  .card__title {
+    font-size: 44px;
+    margin-bottom: 20px;
+  }
+
+  .card__text {
+    max-width: none;
+    margin-bottom: 28px;
+  }
+}
